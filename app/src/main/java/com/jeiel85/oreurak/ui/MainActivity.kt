@@ -105,8 +105,6 @@ class MainActivity : ComponentActivity() {
     override fun onDestroy() { sound.release(); super.onDestroy() }
 }
 
-private val WORDS = listOf("오르막 다음엔 내리막이 와요.", "한 걸음 차이면 충분해요.", "막히면 더미가 다음 길을 내줘요.", "별 패는 어디로든 이어져요.", "천천히 걸어도 끝에 닿아요.")
-
 /** A card on its way to the place of the card last put down: from the table, or turned from the pile ([turned]), over the card [under]. */
 private class Fly(val rank: Int, val from: Offset, val under: Int, val turned: Boolean) { var t = 0f }
 private class Mote(var at: Offset, val speed: Offset, var life: Float, val size: Float, val beat: Float)
@@ -249,7 +247,7 @@ private fun Play(walking: Walking, sound: Sound, soundOn: Boolean, setSound: () 
         AnimatedVisibility(finished, Modifier.align(if (wide) Alignment.CenterEnd else Alignment.BottomCenter).padding(top = if (wide && h / px >= 360) 60.dp else 0.dp).fillMaxWidth(side), enter = slideInVertically { it / 2 } + fadeIn()) {
             Column(Modifier.verticalScroll(rememberScrollState()).background(sky.ground.copy(alpha = .9f)).padding(24.dp)) {
                 Text("${trail.spots.size}장을 모두\n걷었어요", color = sky.ink, fontSize = 30.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
-                Text((if (walking.laps == 0) "더미를 ${walking.piled}장 남겼어요. " else "더미를 ${walking.laps}번 다시 섞었지만 괜찮아요. ") + "가장 길게 ${walking.best}장을 이어 걸었어요. " + WORDS[trail.number % WORDS.size], Modifier.padding(top = 8.dp, bottom = 20.dp), color = sky.ink, fontSize = 16.sp)
+                Text((if (walking.laps == 0) "더미를 ${walking.piled}장 남겼어요. " else "더미를 ${walking.laps}번 다시 섞었어요. ") + "가장 길게 ${walking.best}장을 이어 걸었어요.", Modifier.padding(top = 8.dp, bottom = 20.dp), color = sky.ink, fontSize = 16.sp)
                 Button(next, Modifier.widthIn(max = 360.dp).fillMaxWidth().height(56.dp), shape = RoundedCornerShape(28.dp), colors = ButtonDefaults.buttonColors(sky.ink, sky.ground)) { Text("다음 산길로", fontSize = 17.sp, fontWeight = FontWeight.Bold) }
             }
         }
