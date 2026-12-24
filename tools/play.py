@@ -123,7 +123,7 @@ def walked(t, key, what):
     check(now is not None and key not in now["cards"] and now["top"] == rank and now["pile"] == t["pile"], f"{what}: the {rank} left the table and is the card last put down")
     for k, v in now["cards"].items():
         opened = k in under and not lying_on(now["cards"], k)
-        if (v[0] is None) == opened or (not opened and v[0] != t["cards"][k][0]): check(False, f"{what}: the card of row {k[0]} place {k[1]} should be {'open now' if opened else 'as it was'} and is told as {v[0]}")
+        if (opened and v[0] is None) or (not opened and v[0] != t["cards"][k][0]): check(False, f"{what}: the card of row {k[0]} place {k[1]} should be {'open now' if opened else 'as it was'} and is told as {v[0]}")
     return now
 def turned(t, what):
     """Turns a card of the pile and checks it: the save has a d more, the pile holds one card less, the table is as it was. Gives the table as it then is."""
@@ -196,7 +196,7 @@ for size in ("2400x1080", "1080x420", "420x1080"):  # a phone on its side, and a
     for x, y in ((.3, .6), (.7, .8), (.5, .5), (.2, .5)): tap((x * w, y * h))
 sh("wm size reset"); time.sleep(3); start(23)
 print(sh(f"monkey -p {PKG} -s 7 --throttle 15 --pct-touch 60 --pct-motion 30 --pct-rotation 5 --pct-syskeys 0 --pct-appswitch 5 --ignore-security-exceptions 3000 2>&1 | tail -3"))
-sh("cmd statusbar collapse")  # the monkey sometimes leaves the shade of the system open over the game
+sh("cmd statusbar collapse"); sh("input keyevent 4")  # the monkey sometimes leaves the shade of the system, or a dialog opened from it, over the game
 # Other apps on the emulator crash too, so keep every trace but judge only by this game's.
 crashes = adb("logcat", "-b", "crash", "-d"); (OUT / "crashes.txt").write_text(crashes, "utf-8")
 check(f"Process: {PKG}" not in crashes and f">>> {PKG} <<<" not in crashes, "the game never crashed"); print(adb("logcat", "-d", "-s", "Oreurak:W")[-300:])

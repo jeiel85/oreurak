@@ -132,7 +132,8 @@ private fun Play(walking: Walking, sound: Sound, soundOn: Boolean, setSound: () 
     BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
         val px = LocalDensity.current.density
         val w = constraints.maxWidth.toFloat(); val h = constraints.maxHeight.toFloat()
-        val wide = w > h; val bar = 60 * px; val gap = 12 * px
+        // The bars stand beside the board only where the window is wide enough for a column of them; a window a little wider than tall keeps them above and below.
+        val wide = w > h && w >= 500 * px; val bar = 60 * px; val gap = 12 * px
         // On a screen wider than tall the table takes the whole height and the bars stand in the column beside it.
         val side = if (wide) maxOf(.42f, 300 * px / w).coerceAtMost(.62f) else 1f
         val area = if (wide) Rect(gap, gap, w * (1f - side), h - gap) else Rect(gap, bar + 8 * px, w - gap, h - bar - 8 * px)
@@ -237,7 +238,7 @@ private fun Play(walking: Walking, sound: Sound, soundOn: Boolean, setSound: () 
             Tool(if (soundOn) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (soundOn) "소리 끄기" else "소리 켜기", sky.ink, setSound)
             Tool(Icons.Outlined.GridView, "걸은 산길 보기", sky.ink, album)
         }
-        if (!finished) Row(Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter).fillMaxWidth(side).height(60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (!finished) Row(Modifier.align(if (wide) Alignment.BottomEnd else Alignment.BottomCenter).fillMaxWidth(side).heightIn(min = 60.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             val streak = if (version >= 0) walking.streak else 0
             Text(if (telling.isNotEmpty()) telling else if (streak >= 3) "${streak}장째 이어 걷는 중" else if (trail.number == 1) "놓인 패와 하나 차이 나는 패를 눌러 걷어요. 9와 1도 이웃이에요" else if (trail.number == 2) "걷을 패가 없으면 더미를 눌러 한 장 넘겨요" else "",
                 Modifier.weight(1f).padding(start = 4.dp), color = sky.ink, fontSize = 14.sp, lineHeight = 19.sp, maxLines = 3, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
