@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오르락내리락 · 산길 카드 퍼즐</title>
+<meta name="description" content="놓인 패보다 하나 크거나 작은 패를 걷어 산을 오르는 카드 놀이(트라이픽스류 솔리테어)">
+<link rel="canonical" href="https://jeiel85.github.io/oreurak/">
+<link rel="icon" href="icon.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오르락내리락 · 산길 카드 퍼즐">
+<meta property="og:description" content="놓인 패보다 하나 크거나 작은 패를 걷어 산을 오르는 카드 놀이(트라이픽스류 솔리테어)">
+<meta property="og:url" content="https://jeiel85.github.io/oreurak/">
+<meta property="og:image" content="https://jeiel85.github.io/oreurak/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d6eaf9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:light;--key:#d6eaf9;--on:#1e2022;--bg:#f9fcfe;--ink:#25272a;--soft:#606366;--card:#eaf4fb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2{font-family:"Jua","Pretendard Variable","Malgun Gothic",sans-serif;font-weight:400;line-height:1.1;margin:0}
+header,section,footer{padding:clamp(36px,6vw,80px) max(6vw,20px)}
+header>div,section>div,footer>div{max-width:1120px;margin:auto}
+header{background:var(--key);color:var(--on)}
+header>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,72px);align-items:center}
+h1{font-size:clamp(44px,8vw,92px)}
+.en{margin:10px 0 24px;font-size:18px;opacity:.85}
+.lead{font-size:clamp(17px,1.7vw,20px);max-width:34em;margin:0 0 28px}
+.art{display:block;width:min(100%,440px);height:auto;margin:auto;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent);mask:radial-gradient(closest-side,#000 82%,transparent)}
+nav a{display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border:2px solid var(--on);border-radius:999px;color:var(--on);text-decoration:none;font-weight:700}
+nav .go{background:var(--on);color:var(--key)}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.note{font-size:15px;margin:10px 0 0}.note a{color:inherit}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+.shots{padding-block:clamp(28px,4vw,56px) 0}
+.shots>div{overflow-x:auto;display:flex;gap:20px;align-items:flex-start}
+.shots img{flex:1 0 auto;width:100%;min-width:860px;height:auto;border-radius:18px;display:block}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+li{background:var(--card);border-radius:18px;padding:22px 24px}
+li:last-child:nth-child(odd){grid-column:1/-1}li p{margin:0}h3{margin:0 0 6px;font-size:19px}
+footer{background:var(--key);color:var(--on)}footer a{color:inherit}
+dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0 0 32px}dt{font-size:14px;opacity:.85}dd{margin:2px 0 0;font-weight:700}
+footer p{margin:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+@media(max-width:760px){header>div{grid-template-columns:minmax(0,1fr)}.art{width:min(72%,300px);order:-1}ul{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div>
+<div><h1>오르락내리락</h1><p class="en">Oreurak</p><p class="lead">산 모양으로 놓인 숫자 패를 걷어 가는 카드 놀이입니다. 놓인 패보다 <b>하나 크거나 하나 작은</b> 패를 눌러 그 위에 올리고, 걷을 패가 없으면 더미에서 한 장 넘깁니다. 패를 걷으면 그 밑에 덮여 있던 패가 뒤집혀 열립니다. 산의 패를 모두 걷으면 산길 하나를 다 걸은 것입니다. 시간 제한·점수·광고·실패가 없습니다.</p><nav><a class="go" href="https://github.com/jeiel85/oreurak">GitHub에서 소스 보기</a></nav></div>
+<img class="art" src="icon.webp" width="512" height="512" alt="오르락내리락 아이콘">
+</div></header>
+<main>
+<section class="shots"><div><img src="screens.jpg" width="2220" height="1200" alt="오르락내리락 화면" loading="lazy"></div></section>
+<section><div><h2>이렇게 놉니다</h2><ul>
+<li><p>패는 1부터 9까지입니다. 놓인 패가 5면 4나 6을 걷을 수 있고, <b>9와 1도 이웃</b>입니다. 숫자마다 빛깔이 있어 이웃한 숫자는 빛깔도 이웃합니다.</p></li>
+<li><p>다른 패가 위에 걸쳐 있는 패는 뒤집혀 있고, 걸친 패가 모두 걷히면 열립니다.</p></li>
+<li><p><b>더미</b>를 누르면 한 장이 넘어와 놓인 패가 됩니다. 더미가 다 되면 놓였던 패들을 다시 섞어 더미로 씁니다(몇 번이든).</p></li>
+<li><p>다시 섞은 더미에 열린 패와 이어지는 패가 하나도 없으면 <b>별 패</b>가 먼저 나옵니다. 별 패에는 아무 패나 놓을 수 있어, 막히는 일이 없습니다.</p></li>
+<li><p>더미를 넘기지 않고 이어서 걷은 장수를 아래에 알려 주고, 끝나면 가장 길게 이은 장수를 말해 줍니다.</p></li>
+<li><p>산 모양은 열 가지(작은 언덕 9장 ~ 가장 높은 산 28장)이고, 뒤로 갈수록 이어 걷는 구간이 짧아지고 더미의 여유가 줄어듭니다.</p></li>
+<li><p>아래 두 단추: 하나 되돌리기, 하나 걸어 주기(전구).</p></li>
+</ul></div></section>
+</main>
+<footer><div>
+<dl><div><dt>종류</dt><dd>산길 카드 퍼즐</dd></div><div><dt>기기</dt><dd>Android 8.0 이상</dd></div><div><dt>상태</dt><dd>소스 공개. 스토어에는 아직 없습니다</dd></div><div><dt>만든 방법</dt><dd>Kotlin, Jetpack Compose</dd></div></dl>
+<p><a href="https://github.com/jeiel85/oreurak">소스 저장소</a><a href="https://jeiel85.github.io/ko/">EL Studio의 다른 앱</a></p>
+</div></footer>
+</body>
+</html>
